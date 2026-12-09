@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AWMA Sophomore Programs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --maroon:#8A100B; --maroon-deep:#5E0A07; --maroon-pale:#F5E8E7;
+  --gold:#B29D6C; --gold-light:#F0E8D5;
+  --green:#1A6B3C; --green-pale:#E3F2E9;
+  --amber:#B06000; --amber-pale:#FFF3DC;
+  --blue:#1A4A8A; --blue-pale:#E5EDF8;
+  --slate:#5A6475; --fg:#1A1A1A; --fg-muted:#4A4A55;
+  --bg:#FAFAF8; --surface:#FFFFFF; --border:#E2DDD8;
+  --font-display:'DM Serif Display', Georgia, serif;
+  --font-body:'DM Sans', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --maroon:#C4352D; --maroon-deep:#A02218; --maroon-pale:#2A1210;
+    --gold:#C9B07C; --gold-light:#2A2416;
+    --green:#3DAB6C; --green-pale:#0E2018;
+    --amber:#E09040; --amber-pale:#251A08;
+    --blue:#5B8FD4; --blue-pale:#0E1A2E;
+    --slate:#8A96A8; --fg:#EEEDE8; --fg-muted:#A8A49E;
+    --bg:#141412; --surface:#1E1D1A; --border:#2E2C28; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --maroon:#C4352D; --maroon-deep:#A02218; --maroon-pale:#2A1210;
+  --gold:#C9B07C; --gold-light:#2A2416;
+  --green:#3DAB6C; --green-pale:#0E2018;
+  --amber:#E09040; --amber-pale:#251A08;
+  --blue:#5B8FD4; --blue-pale:#0E1A2E;
+  --slate:#8A96A8; --fg:#EEEDE8; --fg-muted:#A8A49E;
+  --bg:#141412; --surface:#1E1D1A; --border:#2E2C28; color-scheme:dark;
+}
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(--fg); background:var(--bg);
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); padding-block:0; }
+.masthead { background:var(--maroon); margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding:0 max(24px, env(safe-area-inset-left, 0px)); }
+.masthead-inner { max-width:960px; margin:0 auto; display:flex; align-items:center; gap:16px; padding-block:18px; }
+.logo-mark { width:52px; height:52px; background:var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.masthead-text { flex:1; min-width:0; }
+.masthead-org { font-weight:600; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+.masthead-title { font-family:var(--font-display); font-size:clamp(18px, 4vw, 26px); color:#fff; text-wrap:balance; }
+.masthead-sub { font-size:12px; color:rgba(255,255,255,0.7); margin-top:3px; }
+.gold-bar { height:4px; background:linear-gradient(90deg, var(--gold) 0%, transparent 100%); margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
+.page-wrap { max-width:960px; margin:0 auto; padding-block:36px 64px; }
+.intro-note { background:var(--maroon-pale); border-left:3px solid var(--maroon); border-radius:0 8px 8px 0; padding:12px 16px; margin-bottom:20px; font-size:13px; color:var(--fg-muted); }
+.intro-note strong { color:var(--fg); }
+.key-dates { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:28px; }
+.key-dates h3 { font-family:var(--font-display); font-size:16px; font-weight:400; margin-bottom:8px; }
+.key-dates ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:6px 16px; font-size:12.5px; }
+.key-dates li { display:flex; gap:8px; min-width:0; }
+.key-dates .d { font-weight:600; color:var(--maroon); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.section-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--border); }
+.section-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:17px; }
+.section-icon.am { background:var(--maroon-pale); } .section-icon.wm { background:var(--gold-light); }
+.section-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin-bottom:2px; }
+.section-title { font-family:var(--font-display); font-size:22px; font-weight:400; color:var(--fg); }
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+.card-top { padding:16px 16px 12px; border-bottom:1px solid var(--border); }
+.card-program { font-family:var(--font-display); font-size:15px; color:var(--fg); line-height:1.3; }
+.card-firm-name { font-size:11px; color:var(--slate); margin-top:2px; }
+.card-body { padding:14px 16px; flex:1; display:flex; flex-direction:column; gap:10px; }
+.card-desc { font-size:12.5px; color:var(--fg-muted); line-height:1.55; }
+.meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.meta-item { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.meta-label { font-size:9.5px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); }
+.meta-value { font-size:12px; font-weight:500; color:var(--fg); font-variant-numeric:tabular-nums; }
+.card-footer { padding:10px 16px 14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.apply-link { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:var(--maroon); text-decoration:none; padding:4px 10px; border-radius:20px; border:1.5px solid var(--maroon); white-space:nowrap; transition:background .15s, color .15s; }
+.apply-link:hover { background:var(--maroon); color:#fff; }
+.chip { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+.chip-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.chip.open { background:var(--green-pale); color:var(--green); } .chip.open .chip-dot { background:var(--green); }
+.chip.upcoming { background:var(--amber-pale); color:var(--amber); } .chip.upcoming .chip-dot { background:var(--amber); }
+.chip.ib-tag { background:var(--blue-pale); color:var(--blue); font-size:10px; }
+.chip.diversity { background:var(--maroon-pale); color:var(--maroon); font-size:10px; }
+.chip.new { background:var(--gold-light); color:var(--fg); font-size:10px; }
+.section-divider { height:1px; background:var(--border); margin:48px 0; }
+.legend { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:28px; font-size:12px; }
+.legend-label { color:var(--slate); font-weight:500; margin-right:4px; }
+.removed { margin-top:48px; background:var(--surface); border:1px dashed var(--border); border-radius:12px; padding:14px 16px; font-size:12px; color:var(--fg-muted); }
+.removed h3 { font-family:var(--font-display); font-size:15px; font-weight:400; color:var(--fg); margin-bottom:6px; }
+.removed ul { padding-left:18px; display:grid; gap:2px; }
+.source-note { font-size:11px; color:var(--slate); margin-top:32px; padding-top:16px; border-top:1px solid var(--border); line-height:1.7; }
+.source-note a { color:var(--maroon); text-decoration:none; }
+.source-note a:hover { text-decoration:underline; }
+@media (max-width:500px) { .logo-mark { width:42px; height:42px; } .card-grid { grid-template-columns:1fr; } .meta-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="logo-mark"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><text x="15" y="23" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#8A100B" text-anchor="middle">A</text></svg></div>
+    <div class="masthead-text">
+      <div class="masthead-org">Boston College · Carroll School of Management</div>
+      <div class="masthead-title">AWMA Sophomore Fellowship Programs</div>
+      <div class="masthead-sub">Asset Management · Wealth Management · Early Insight Tracker · Updated December 8, 2026</div>
+    </div>
+  </div>
+</div>
+<div class="gold-bar"></div>
+
+<div class="page-wrap">
+
+  <div class="intro-note">
+    <strong>About this tracker:</strong> Programs open to current sophomores (Class of 2029): early insight, pre-internship and fellowship programs, plus a few Summer 2028 internships that open during sophomore year. Every program whose deadline has passed this cycle has been removed. Deadlines shift each year, so verify on the firm's official careers site before applying.
+  </div>
+
+  <div class="key-dates">
+    <h3>Next 60 days</h3>
+    <ul>
+      <li><span class="d">Dec 28</span><span>JPM Private Bank Summer 2028 opens</span></li>
+      <li><span class="d">~Jan 1</span><span>Goldman Sachs AWM expected</span></li>
+      <li><span class="d">Jan 2</span><span>Harris Williams closes</span></li>
+      <li><span class="d">Jan 3</span><span>Moelis Boston/NY closes</span></li>
+      <li><span class="d">Jan 5–7</span><span>Putnam Equity Externship</span></li>
+      <li><span class="d">Jan 11</span><span>BNY Sophomore Summit opens</span></li>
+      <li><span class="d">January</span><span>UBS Tomorrow's Talent expected</span></li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <span class="legend-label">Status:</span>
+    <span class="chip open"><span class="chip-dot"></span>Open Now</span>
+    <span class="chip upcoming"><span class="chip-dot"></span>Upcoming / Watch</span>
+    <span class="chip new">New</span>
+    <span class="chip ib-tag">IB / PE</span>
+    <span class="chip diversity">Diversity-Focused</span>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon am">📈</div>
+      <div><div class="section-label">Track One</div><div class="section-title">Asset Management &amp; Investing</div></div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Putnam Equity Externship</div><div class="card-firm-name">Franklin Templeton (Putnam)</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Three days in Putnam's Boston office. Small groups paired with an analyst mentor research a company bottom-up, then pitch Buy / Sell / Hold to Putnam staff. Has historically fed the full summer internship.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Dates</span><span class="meta-value">Jan 5–7, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">3 Days, In-Person Boston</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Rising sophs &amp; juniors, any major</span></div><div class="meta-item"><span class="meta-label">Deadline</span><span class="meta-value">Not posted — apply now</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.franklintempleton.com/careers" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Managing Private Investment Portfolios (CAMPP)</div><div class="card-firm-name">Cambridge Associates</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Five days at Cambridge Associates' Boston HQ on private equity, venture, real estate and private credit, ending in a capstone on private-portfolio construction. Built for students with no prior private-markets exposure.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Dates</span><span class="meta-value">May 24–28, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">5 Days, In-Person Boston</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Classes of 2029 &amp; 2030</span></div><div class="meta-item"><span class="meta-label">Deadline</span><span class="meta-value">No closing date posted</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.cambridgeassociates.com/careers/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Path into Private Equity (PiPE) — Summer 2028</div><div class="card-firm-name">Bain Capital</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Bain Capital's 10-week Boston summer analyst program for current sophomores, starting with a week-long training on its value-added investment approach. Requires a Predictive Index assessment.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Posted</span><span class="meta-value">Nov 23, 2026</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">10-Week Summer, Boston</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Current sophomores</span></div><div class="meta-item"><span class="meta-label">Deadline</span><span class="meta-value">None printed — rolling</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now</span><span class="chip ib-tag">PE</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.baincapital.com/careers" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Summer 2028 Analyst</div><div class="card-firm-name">Harris Williams</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Middle-market M&amp;A advisory firm with an early sophomore window for the Summer 2028 analyst class. Four postings went live Dec 1.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Closes</span><span class="meta-value">Jan 2, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">M&amp;A / IB</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now — Closes Jan 2</span><span class="chip ib-tag">IB</span>
+          <a class="apply-link" href="https://www.harriswilliams.com/careers" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Summer 2028 Analyst &amp; Targeted Opportunities</div><div class="card-firm-name">Moelis &amp; Company</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Moelis's Summer 2028 analyst applications are live across 13 office postings. Boston is on the later deadline.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Boston / NY / Chi</span><span class="meta-value">Closes Jan 3, 2027</span></div><div class="meta-item"><span class="meta-label">SF / LA</span><span class="meta-value">Closes Dec 15, 2026</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">Investment Banking</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now — Boston Due Jan 3</span><span class="chip ib-tag">IB</span>
+          <a class="apply-link" href="https://www.moelis.com/careers" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">PIMCO Prep</div><div class="card-firm-name">PIMCO</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Virtual program for second-year students covering the asset management industry, what sets PIMCO apart, and how to recruit for its summer internships. Last cycle's registration closed about two weeks before the April session.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Session</span><span class="meta-value">April 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Virtual</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Second-years, any major</span></div><div class="meta-item"><span class="meta-label">Registration</span><span class="meta-value">Coming soon</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Registration Soon</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.pimco.com/us/en/about-us/careers/students" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">North Star Sophomore Experiential Learning Program</div><div class="card-firm-name">Vanguard</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">2-day virtual program on Vanguard's investment business. Participants get priority access to interview for the College to Corporate internship. Last cycle's applications were due March 23, with the program held in May.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">Feb–Mar 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">2-Day Virtual</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores</span></div><div class="meta-item"><span class="meta-label">Benefit</span><span class="meta-value">Priority internship interviews</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Watch Feb</span>
+          <a class="apply-link" href="https://www.fortefoundation.org/event/vanguards-north-star-experimental-learning-program/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Diverse Insights Program</div><div class="card-firm-name">Fidelity Investments</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Four weekly virtual sessions in March–April covering asset management and other Fidelity career paths. Built to strengthen Fidelity's ties with Black and LatinX students. Last cycle's applications closed in late February.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">Winter 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">4 Virtual Sessions</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">First-years &amp; Sophomores</span></div><div class="meta-item"><span class="meta-label">Last Deadline</span><span class="meta-value">Late Feb</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Watch Winter</span><span class="chip diversity">Diversity-Focused</span>
+          <a class="apply-link" href="https://jobs.fidelity.com/en/students/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">US Future Leaders Program</div><div class="card-firm-name">Blackstone</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Immersive program at Blackstone covering its investment and asset management businesses through seminars, networking and skill-building. No 2026–27 US dates have been posted yet.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Status</span><span class="meta-value">Dates not published</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">In-Person NYC</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores</span></div><div class="meta-item"><span class="meta-label">Benefit</span><span class="meta-value">Early firm exposure</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Watch — No Dates Yet</span>
+          <a class="apply-link" href="https://www.blackstone.com/careers/students/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Asset &amp; Wealth Management — Summer 2028</div><div class="card-firm-name">Goldman Sachs</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself. GS's front-office wave is expected to open around Jan 1, 2027 through the firmwide application, so it's one of the first AWM roles you can apply to.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Jan 1, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">10-Week Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">AM &amp; WM</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — ~Jan 1</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.goldmansachs.com/careers/students/programs-and-internships" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon wm">💼</div>
+      <div><div class="section-label">Track Two</div><div class="section-title">Wealth Management &amp; Private Banking</div></div>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Private Bank Summer Analyst — Summer 2028</div><div class="card-firm-name">J.P. Morgan Private Bank</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself, and the Private Bank has published firm dates. Superdays run from January through April, so applying in the first days of January matters.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Apps Open</span><span class="meta-value">Dec 28, 2026</span></div><div class="meta-item"><span class="meta-label">Superdays</span><span class="meta-value">Jan – Apr 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Starts</span><span class="meta-value">June 5, 2028</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Announced — Opens Dec 28</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://privatebank.jpmorgan.com/nam/en/about-us/campus-recruiting" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">BNY Sophomore Summit</div><div class="card-firm-name">BNY</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Virtual summit across three sessions over six weeks, covering BNY's asset servicing, wealth and investment management businesses. Applications open January 11.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Apps Open</span><span class="meta-value">Jan 11, 2027</span></div><div class="meta-item"><span class="meta-label">Program</span><span class="meta-value">May 19 – Jun 23, 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">3 Virtual Sessions</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Opens Jan 11</span>
+          <a class="apply-link" href="https://www.bny.com/us/en/about-us/careers/students-and-graduates.html" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Tomorrow's Talent Program</div><div class="card-firm-name">UBS</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Virtual accelerator covering UBS's asset management and wealth management businesses. The US program is typically announced in January. The separate London Spring Insight already closed Oct 31.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">January 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Virtual Accelerator</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Freshmen &amp; Sophomores</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">AM &amp; WM</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Watch January</span>
+          <a class="apply-link" href="https://www.ubs.com/us/en/careers/students.html" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Early ID Leadership Program — Spring Cohort</div><div class="card-firm-name">Citi</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Three-week virtual program giving early access to Citi's summer analyst pipeline. The December cohort closed Oct 23; the spring cohort's applications usually open around February. Requires a 3.3+ GPA.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Feb 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">3-Week Virtual</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores, 3.3+ GPA</span></div><div class="meta-item"><span class="meta-label">Sessions</span><span class="meta-value">March</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — Watch Feb</span>
+          <a class="apply-link" href="https://jobs.citi.com/earlycareers-programs-preinternships" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">GWS Sophomore Internship Program</div><div class="card-firm-name">Raymond James — Global Wealth Solutions</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">A sophomore-specific internship in Raymond James's Global Wealth Solutions division, separate from the Sophomore Showcase. RJ GWS staff confirmed it opens early in the spring semester. Apply as soon as it goes live.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Apps Open</span><span class="meta-value">Early Spring 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Internship (St. Pete, FL)</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores, 3.0+ GPA</span></div><div class="meta-item"><span class="meta-label">Source</span><span class="meta-value">RJ GWS (confirmed tip)</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Watch — Opens Early Spring</span>
+          <a class="apply-link" href="https://www.raymondjames.com/careers/students-and-recent-grads/sophomore-opportunities" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Sophomore Edge Program</div><div class="card-firm-name">JPMorganChase</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Listed in prior trackers as a broad sophomore program spanning wealth, asset management and other businesses. No 2026–27 posting was found in this sweep, so check JPM's student programs page before counting on it.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Status</span><span class="meta-value">Unconfirmed this cycle</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Multi-day Program</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Sophomores (GPA req.)</span></div><div class="meta-item"><span class="meta-label">Action</span><span class="meta-value">Check careers page</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Watch — Unconfirmed</span>
+          <a class="apply-link" href="https://careers.jpmorgan.com/us/en/students/programs" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="removed">
+    <h3>Removed in the December update (closed this cycle)</h3>
+    <ul>
+      <li>Morgan Stanley Early Insights, IM and WM tracks (closed Oct 30)</li>
+      <li>Girls Who Invest Scholars (final deadline Oct 15)</li>
+      <li>Bain Capital Investors of Tomorrow (closed Oct 25)</li>
+      <li>Evercore 2028 Summer Analyst (closed Nov 15)</li>
+      <li>Guggenheim Sophomore FOCUS (closed Nov 9)</li>
+      <li>Baird Women in Banking (posting pulled by Nov 7)</li>
+      <li>Barclays Discovery (not posted in the US this cycle; last year's was due Nov 7)</li>
+      <li>Moelis Leadership Development Program (replaced by the open Summer 2028 posting)</li>
+      <li>JPMorganChase Fellowship (not posted, and its program page has been taken down)</li>
+    </ul>
+  </div>
+
+  <div class="source-note">
+    <strong>Sources &amp; Notes:</strong> Status checked December 8, 2026 against
+    <a href="https://www.meetpaperclip.com/guides/freshman-sophomore-finance-programs" target="_blank" rel="noopener">Paperclip</a>,
+    <a href="https://www.extern.com/post/sophomore-internships-2027-guide" target="_blank" rel="noopener">Extern</a>,
+    <a href="https://privatebank.jpmorgan.com/nam/en/about-us/campus-recruiting" target="_blank" rel="noopener">J.P. Morgan Private Bank</a>,
+    <a href="https://prospectrockpartners.com/early-insight-programs-for-2027/" target="_blank" rel="noopener">Prospect Rock Partners</a>,
+    and firm postings. Raymond James GWS date confirmed via alumni contact (Oct 2026). This tracker was created by the AWMA Editor-in-Chief for AWMA Fellowship members at Boston College's Carroll School of Management.
+  </div>
+
+</div>
+</body>
+</html>
