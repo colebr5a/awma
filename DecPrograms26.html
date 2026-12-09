@@ -58,7 +58,8 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
 .key-dates .d { font-weight:600; color:var(--maroon); font-variant-numeric:tabular-nums; white-space:nowrap; }
 .section-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--border); }
 .section-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:17px; }
-.section-icon.am { background:var(--maroon-pale); } .section-icon.wm { background:var(--gold-light); }
+.section-icon.am { background:var(--maroon-pale); } .section-icon.int { background:var(--blue-pale); }
+.section-note { font-size:12.5px; color:var(--fg-muted); margin:-8px 0 16px; max-width:70ch; } .section-icon.wm { background:var(--gold-light); }
 .section-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--slate); margin-bottom:2px; }
 .section-title { font-family:var(--font-display); font-size:22px; font-weight:400; color:var(--fg); }
 .card-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
@@ -102,7 +103,7 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
     <div class="masthead-text">
       <div class="masthead-org">Boston College · Carroll School of Management</div>
       <div class="masthead-title">AWMA Sophomore Fellowship Programs</div>
-      <div class="masthead-sub">Asset Management · Wealth Management · Early Insight Tracker · Updated December 8, 2026</div>
+      <div class="masthead-sub">Asset Management · Wealth Management · Early Insight Tracker · Updated December 8, 2026 (evening rescan)</div>
     </div>
   </div>
 </div>
@@ -119,11 +120,15 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
     <ul>
       <li><span class="d">Dec 28</span><span>JPM Private Bank Summer 2028 opens</span></li>
       <li><span class="d">~Jan 1</span><span>Goldman Sachs AWM expected</span></li>
+      <li><span class="d">~Jan 1</span><span>Morgan Stanley WM expected</span></li>
       <li><span class="d">Jan 2</span><span>Harris Williams closes</span></li>
       <li><span class="d">Jan 3</span><span>Moelis Boston/NY closes</span></li>
       <li><span class="d">Jan 5–7</span><span>Putnam Equity Externship</span></li>
       <li><span class="d">Jan 11</span><span>BNY Sophomore Summit opens</span></li>
-      <li><span class="d">January</span><span>UBS Tomorrow's Talent expected</span></li>
+      <li><span class="d">~Jan 15</span><span>BofA Private Bank / Merrill expected</span></li>
+      <li><span class="d">Jan 15</span><span>Lazard closes</span></li>
+      <li><span class="d">January</span><span>UBS, BlackRock expected</span></li>
+      <li><span class="d">Jan–Feb</span><span>JPM Asset Management expected</span></li>
     </ul>
   </div>
 
@@ -198,6 +203,17 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
         </div>
       </div>
       <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Financial Advisory Summer 2028</div><div class="card-firm-name">Lazard</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Lazard's Summer 2028 Financial Advisory analyst posting went up Oct 23 and is still open. It's an IB role with no AM or WM track, but it is one of the few sophomore-cycle applications live right now.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Deadline</span><span class="meta-value">Jan 15, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">Financial Advisory</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip open"><span class="chip-dot"></span>Open Now — Due Jan 15</span><span class="chip ib-tag">IB</span>
+          <a class="apply-link" href="https://www.lazard.com/careers/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="card-top"><div class="card-title-block"><div class="card-program">PIMCO Prep</div><div class="card-firm-name">PIMCO</div></div></div>
         <div class="card-body">
           <div class="card-desc">Virtual program for second-year students covering the asset management industry, what sets PIMCO apart, and how to recruit for its summer internships. Last cycle's registration closed about two weeks before the April session.</div>
@@ -241,17 +257,6 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
           <a class="apply-link" href="https://www.blackstone.com/careers/students/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
         </div>
       </div>
-      <div class="card">
-        <div class="card-top"><div class="card-title-block"><div class="card-program">Asset &amp; Wealth Management — Summer 2028</div><div class="card-firm-name">Goldman Sachs</div></div></div>
-        <div class="card-body">
-          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself. GS's front-office wave is expected to open around Jan 1, 2027 through the firmwide application, so it's one of the first AWM roles you can apply to.</div>
-          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Jan 1, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">10-Week Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">AM &amp; WM</span></div></div>
-        </div>
-        <div class="card-footer">
-          <span class="chip upcoming"><span class="chip-dot"></span>Upcoming — ~Jan 1</span><span class="chip new">New</span>
-          <a class="apply-link" href="https://www.goldmansachs.com/careers/students/programs-and-internships" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -263,17 +268,6 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
       <div><div class="section-label">Track Two</div><div class="section-title">Wealth Management &amp; Private Banking</div></div>
     </div>
     <div class="card-grid">
-      <div class="card">
-        <div class="card-top"><div class="card-title-block"><div class="card-program">Private Bank Summer Analyst — Summer 2028</div><div class="card-firm-name">J.P. Morgan Private Bank</div></div></div>
-        <div class="card-body">
-          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself, and the Private Bank has published firm dates. Superdays run from January through April, so applying in the first days of January matters.</div>
-          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Apps Open</span><span class="meta-value">Dec 28, 2026</span></div><div class="meta-item"><span class="meta-label">Superdays</span><span class="meta-value">Jan – Apr 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Starts</span><span class="meta-value">June 5, 2028</span></div></div>
-        </div>
-        <div class="card-footer">
-          <span class="chip upcoming"><span class="chip-dot"></span>Announced — Opens Dec 28</span><span class="chip new">New</span>
-          <a class="apply-link" href="https://privatebank.jpmorgan.com/nam/en/about-us/campus-recruiting" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
-        </div>
-      </div>
       <div class="card">
         <div class="card-top"><div class="card-title-block"><div class="card-program">BNY Sophomore Summit</div><div class="card-firm-name">BNY</div></div></div>
         <div class="card-body">
@@ -327,6 +321,84 @@ body { font-family:var(--font-body); font-size:14px; line-height:1.6; color:var(
         <div class="card-footer">
           <span class="chip upcoming"><span class="chip-dot"></span>Watch — Unconfirmed</span>
           <a class="apply-link" href="https://careers.jpmorgan.com/us/en/students/programs" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon int">🗓️</div>
+      <div><div class="section-label">Track Three</div><div class="section-title">Summer 2028 Internships — Opening Dates</div></div>
+    </div>
+    <p class="section-note">These are the junior-summer internships themselves. Big-bank wealth and asset management applications open in January of sophomore year. Dates marked "Expected" are projected from last cycle and haven't been announced yet.</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Private Bank Summer Analyst — Summer 2028</div><div class="card-firm-name">J.P. Morgan Private Bank</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself, and the Private Bank has published firm dates. Superdays run from January through April, so applying in the first days of January matters.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Apps Open</span><span class="meta-value">Dec 28, 2026</span></div><div class="meta-item"><span class="meta-label">Superdays</span><span class="meta-value">Jan – Apr 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Starts</span><span class="meta-value">June 5, 2028</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Announced — Opens Dec 28</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://privatebank.jpmorgan.com/nam/en/about-us/campus-recruiting" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Asset &amp; Wealth Management — Summer 2028</div><div class="card-firm-name">Goldman Sachs</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Not a sophomore program: this is the junior-summer internship itself. Last cycle GS opened its front-office wave, which included Asset Management and Wealth Management, on Jan 1, 2026, and the other divisions on Aug 15. The same Jan 1 timing is expected, but GS hasn't announced a date.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Jan 1, 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">10-Week Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">AM &amp; WM</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Expected — ~Jan 1</span><span class="chip new">New</span>
+          <a class="apply-link" href="https://www.goldmansachs.com/careers/students/programs-and-internships" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Wealth Management Summer Analyst — Summer 2028</div><div class="card-firm-name">Morgan Stanley</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">MS opened Summer 2027 IB applications on Jan 1, 2026 and closed Wealth Management on March 13, 2026. The same timing is projected this cycle: WM should open around Jan 1 and close around mid-March. Placements are in the WM Home Office (NY Metro or Purchase, NY) or the Field.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Jan 1, 2027</span></div><div class="meta-item"><span class="meta-label">Expected Close</span><span class="meta-value">~Mid-Mar 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Last Cycle</span><span class="meta-value">Closed Mar 13, 2026</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Expected — ~Jan 1</span>
+          <a class="apply-link" href="https://www.morganstanley.com/people-opportunities/students-graduates" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Private Bank &amp; Merrill WM Summer Analyst — Summer 2028</div><div class="card-firm-name">Bank of America</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Each track is a separate application: Private Bank; CIO / Investment Solutions Group / Merrill Home Office; Merrill Client Associate; and Merrill Advisor Development. Last cycle's WM postings went live Jan 15, 2026 and closed around March 30.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">~Jan 15, 2027</span></div><div class="meta-item"><span class="meta-label">Expected Close</span><span class="meta-value">~Late Mar 2027</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Note</span><span class="meta-value">Apply per track</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Expected — ~Jan 15</span>
+          <a class="apply-link" href="https://careers.bankofamerica.com/en-us/students/programs/private-bank.html" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Asset &amp; Wealth Management — Summer 2028</div><div class="card-firm-name">J.P. Morgan (Asset Management)</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">Separate from the Private Bank application. J.P. Morgan's firmwide asset management summer roles (Product, Client, AWM Risk) are expected in the January–February wave.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">Jan – Feb 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">Asset Management</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Expected — Jan–Feb</span>
+          <a class="apply-link" href="https://careers.jpmorgan.com/us/en/students/programs" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><div class="card-title-block"><div class="card-program">Summer Internship — Summer 2028</div><div class="card-firm-name">BlackRock</div></div></div>
+        <div class="card-body">
+          <div class="card-desc">BlackRock's Summer 2027 posting has been taken down, and the Summer 2028 program is expected to post in January 2027.</div>
+          <div class="meta-grid"><div class="meta-item"><span class="meta-label">Expected Open</span><span class="meta-value">January 2027</span></div><div class="meta-item"><span class="meta-label">Format</span><span class="meta-value">Summer Analyst</span></div><div class="meta-item"><span class="meta-label">Eligibility</span><span class="meta-value">Class of 2029</span></div><div class="meta-item"><span class="meta-label">Focus</span><span class="meta-value">Asset Management</span></div></div>
+        </div>
+        <div class="card-footer">
+          <span class="chip upcoming"><span class="chip-dot"></span>Expected — January</span>
+          <a class="apply-link" href="https://careers.blackrock.com/early-careers/" target="_blank" rel="noopener"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apply Here</a>
         </div>
       </div>
     </div>
